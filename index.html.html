@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srishti Satva — Ayurved, Garbh Sanskar &amp; Panchkarma Clinic, Indore</title>
+  <meta name="description" content="Srishti Satva Ayurved, Garbh Sanskar & Panchkarma Clinic, R-710 Mahalakshmi Nagar, Indore. Led by Dr. Srishti Singh & Dr. Vishal Patel. Contact: 8109673356." />
+
+  <!-- Google Fonts: Playfair Display, Inter & Noto Serif Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#1B4332',
+              dark: '#122D21',
+              light: '#245842',
+            },
+            sage: {
+              DEFAULT: '#2D6A4F',
+              soft: '#E9F2EC',
+            },
+            cream: {
+              DEFAULT: '#FAF8F4',
+              dark: '#F2EDE4',
+            },
+            gold: {
+              DEFAULT: '#B08938',
+              light: '#E3C378',
+              soft: '#FBF5E6',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            hindi: ['"Noto Serif Devanagari"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #1F2937;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .doctor-only {
+      display: none !important;
+    }
+    body.doctor-mode .doctor-only {
+      display: inline-flex !important;
+    }
+    body.doctor-mode .doctor-only-block {
+      display: block !important;
+    }
+    .doctor-only-block {
+      display: none !important;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="bg-cream text-gray-800 antialiased selection:bg-forest selection:text-white">
+
+  <!-- Doctor Mode Floating Status Bar (Visible only when logged in) -->
+  <div id="doctor-bar" class="doctor-only-block sticky top-0 z-50 bg-forest-dark text-white px-4 py-2.5 shadow-md border-b border-gold/40">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-semibold text-gold-light">Doctor Mode Active</span>
+        <span id="doctor-email-display" class="text-white/75 hidden sm:inline"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openModal('case-study-modal')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-medium transition">+ Case Study</button>
+        <button onclick="openModal('daily-modal')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-medium transition">+ Daily Update</button>
+        <button onclick="openModal('product-modal')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-medium transition">+ Product</button>
+        <button onclick="openModal('review-modal')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-medium transition">+ Review</button>
+        <button id="doctor-logout-btn" class="px-3 py-1 rounded bg-red-600/90 hover:bg-red-700 text-white font-semibold transition">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Shloka Strip -->
+  <div class="bg-forest text-gold-light text-center py-2 px-4 text-xs sm:text-sm font-hindi tracking-wide border-b border-gold/30">
+    ॥ स्वस्थस्य स्वास्थ्य रक्षणम्, आतुरस्य विकार प्रशमनं च ॥
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand -->
+        <a href="#" class="flex items-center gap-3 group">
+          <img src="95.png" alt="Srishti Satva Logo" class="w-12 h-12 rounded-full object-cover border border-gold/40 bg-white shadow-sm" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none;" class="w-12 h-12 rounded-full bg-forest text-gold-light items-center justify-center font-serif font-bold text-lg border border-gold/40 shadow-sm">SS</div>
+          <div>
+            <div class="font-serif font-bold text-xl text-forest leading-tight tracking-tight">Srishti Satva</div>
+            <div class="text-[11px] sm:text-xs text-stone-500 font-medium tracking-wide">Ayurved, Garbh Sanskar &amp; Panchkarma Clinic</div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-700">
+          <a href="#doctors" class="hover:text-forest transition">Doctors</a>
+          <a href="#case-studies" class="hover:text-forest transition">Case Studies</a>
+          <a href="#daily-updates" class="hover:text-forest transition">Daily Updates</a>
+          <a href="#products" class="hover:text-forest transition">Products</a>
+          <a href="#reviews" class="hover:text-forest transition">Reviews</a>
+          <a href="#book-consultation" class="hover:text-forest transition">Book Consultation</a>
+          <a href="#contact" class="hover:text-forest transition">Contact</a>
+        </nav>
+
+        <!-- CTA + Mobile Menu Btn -->
+        <div class="flex items-center gap-3">
+          <a href="#book-consultation"
+             class="inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-sm transition">
+            <span>Book Consultation</span>
+          </a>
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-forest hover:bg-sage-soft transition" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stone-200 px-4 py-4 space-y-2 shadow-lg">
+      <a href="#doctors" class="block px-3 py-2 rounded-lg text-stone-700 hover:bg-sage-soft hover:text-forest font-medium">Doctors</a>
+      <a href="#case-studies" class="block px-3 py-2 rounded-lg text-stone-700 hover:bg-sage-soft hover:text-forest font-medium">Case Studies</a>
+      <a href="#daily-updates" class="block px-3 py-2 rounded-lg text-stone-700 hover:bg-sage-soft hover:text-forest font-medium">Daily Updates</a>
+      <a href="#products" class="block px-3 py-2 rounded-lg text-stone-700 hover:bg-sage-soft hover:text-forest font-medium">Ayurvedic Products</a>
+      <a href="#reviews" class="block px-3 py-2 rounded-lg text-stone-700 hover:bg-sage-soft hover:text-forest font-medium">Patient Reviews</a>
+      <a href="#book-consultation" class="block px-3 py-2 rounded-lg text-stone-700 hover:bg-sage-soft hover:text-forest font-medium">Book Consultation</a>
+      <a href="#contact" class="block px-3 py-2 rounded-lg text-stone-700 hover:bg-sage-soft hover:text-forest font-medium">Contact &amp; Location</a>
+    </div>
+  </header>
+
+  <!-- Hero / First Intro Section -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-sage-soft/80 via-cream to-cream pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Intro Content -->
+        <div class="lg:col-span-7">
+          <!-- Shloka Card -->
+          <div class="inline-block bg-gold-soft/90 border border-gold/40 rounded-2xl px-4 py-2.5 mb-5 shadow-sm">
+            <div class="font-hindi font-bold text-forest text-sm sm:text-base">
+              "स्वस्थस्य स्वास्थ्य रक्षणम्, आतुरस्य विकार प्रशमनं च"
+            </div>
+            <div class="text-[11px] sm:text-xs text-stone-600 mt-0.5">
+              Preserving the health of the healthy &amp; healing the root cause of disease
+            </div>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-forest leading-[1.15] tracking-tight">
+            Srishti Satva <span class="text-gold italic">Ayurved</span>, Garbh Sanskar &amp; Panchkarma Clinic
+          </h1>
+
+          <!-- Clinic & Both Doctors Intro -->
+          <p class="mt-5 text-base sm:text-lg text-stone-700 leading-relaxed">
+            Welcome to <strong>Srishti Satva Ayurved, Garbh Sanskar &amp; Panchkarma Clinic</strong> in Mahalakshmi Nagar, Indore. Rooted in the classical wisdom of Charaka Samhita, our clinic is dedicated to authentic, root-cause Ayurvedic healing — led by <strong class="text-forest">Dr. Srishti Singh</strong> and <strong class="text-forest">Dr. Vishal Patel</strong>.
+          </p>
+
+          <!-- Both Doctors Highlight Box inside First Intro -->
+          <div class="mt-6 grid sm:grid-cols-2 gap-4">
+            <div class="bg-white/90 rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+              <div class="font-serif font-bold text-forest text-base">Dr. Srishti Singh</div>
+              <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+                Women's Health (PCOD/PCOS, Uterine Fibroids, Hormonal Balance, Infertility), Classical Garbh Sanskar &amp; Panchkarma.
+              </p>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-4 border border-stone-200/90 shadow-sm">
+              <div class="font-serif font-bold text-forest text-base">Dr. Vishal Patel</div>
+              <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+                Specialized Weight Loss &amp; Obesity Management, Lifestyle Disorders (BP, Thyroid, Heart Disease), Slip Disc, Spine Care &amp; AVN.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a href="#book-consultation"
+               class="inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-semibold px-7 py-3.5 rounded-full shadow-md transition text-sm sm:text-base">
+              Book Consultation &rarr;
+            </a>
+            <a href="https://wa.me/918109673356?text=Namaste%20Srishti%20Satva%20Clinic%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 bg-white hover:bg-stone-50 text-forest border border-stone-300 font-semibold px-6 py-3.5 rounded-full transition text-sm sm:text-base">
+              WhatsApp: 8109673356
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Poster / Quick Clinic Details Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-forest text-white rounded-3xl p-7 sm:p-8 shadow-xl border border-gold/30 relative overflow-hidden">
+            <div class="flex items-center gap-3.5 pb-5 border-b border-white/15">
+              <img src="95.png" alt="Srishti Satva Logo" class="w-14 h-14 rounded-full object-cover bg-white border-2 border-gold/60" onerror="this.style.display='none';" />
+              <div>
+                <div class="font-hindi text-gold-light text-xs font-semibold">सृष्टि सत्व आयुर्वेद, गर्भ संस्कार एवं पंचकर्म चिकित्सालय</div>
+                <div class="font-serif text-xl font-bold mt-0.5">Srishti Satva Ayurved</div>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-3.5 text-sm text-white/90">
+              <div class="flex items-start gap-3">
+                <span class="text-gold-light">🌿</span>
+                <div>
+                  <div class="font-semibold text-white">Authentic Panchkarma Procedures</div>
+                  <div class="text-xs text-white/75 mt-0.5">Lekhan Basti, Agnikarma, Jalaukavacharana, Viddha Karma, Shirodhara, Kati &amp; Janu Basti</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-gold-light">📍</span>
+                <div>
+                  <div class="font-semibold text-white">Clinic Address</div>
+                  <div class="text-xs text-white/75 mt-0.5">R-710, Mahalakshmi Nagar, Near Pioneer Public School, Indore (M.P.)</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-gold-light">📞</span>
+                <div>
+                  <div class="font-semibold text-white">Appointment &amp; Consultation</div>
+                  <a href="tel:+918109673356" class="text-gold-light font-bold text-base hover:underline">+91 81096 73356</a>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-gold-light">⭐</span>
+                <div>
+                  <div class="font-semibold text-white">4.8 ★ Rated on Google (63+ Reviews)</div>
+                  <div class="text-xs text-white/75 mt-0.5">In-Clinic &amp; Online Video Consultations Available</div>
+                </div>
+              </div>
+            </div>
+
+            <a href="#book-consultation" class="mt-6 w-full inline-flex items-center justify-center bg-gold hover:bg-gold-light text-forest-dark font-bold py-3 px-5 rounded-xl transition text-sm">
+              Schedule Your Visit Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors Section -->
+  <section id="doctors" class="py-16 sm:py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-bold tracking-widest uppercase text-gold">Our Vaidyas</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Meet Your Ayurvedic Doctors</h2>
+        <p class="text-stone-600 mt-3 leading-relaxed">
+          Compassionate, individualized treatment plans tailored to your body constitution (Prakriti) and root imbalance (Vikriti).
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Dr. Srishti Singh -->
+        <div class="bg-white rounded-3xl p-7 sm:p-8 border border-stone-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-16 h-16 rounded-2xl bg-forest text-gold-light flex items-center justify-center font-serif font-bold text-2xl shrink-0">SS</div>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-forest">Dr. Srishti Singh</h3>
+                <p class="text-sm font-medium text-sage">Women's Health, Garbh Sanskar &amp; Panchkarma</p>
+              </div>
+            </div>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+              Dedicated to complete Ayurvedic gynecological care, natural fertility support, and classical Garbh Sanskar protocols for a healthy mother and baby.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-7">
+              <span class="px-3 py-1 rounded-full bg-cream-dark text-stone-700 text-xs font-medium">PCOD / PCOS</span>
+              <span class="px-3 py-1 rounded-full bg-cream-dark text-stone-700 text-xs font-medium">Uterine Fibroids</span>
+              <span class="px-3 py-1 rounded-full bg-cream-dark text-stone-700 text-xs font-medium">Garbh Sanskar</span>
+              <span class="px-3 py-1 rounded-full bg-cream-dark text-stone-700 text-xs font-medium">Hormonal Balance</span>
+              <span class="px-3 py-1 rounded-full bg-cream-dark text-stone-700 text-xs font-medium">Infertility Care</span>
+            </div>
+          </div>
+          <a href="https://wa.me/918109673356?text=Namaste%2C%20I%20would%20like%20to%20consult%20Dr.%20Srishti%20Singh." target="_blank" rel="noopener"
+             class="w-full inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-dark text-white font-semibold py-3 px-5 rounded-xl transition text-sm">
+            Consult Dr. Srishti Singh &rarr;
+          </a>
+        </div>
+
+        <!-- Dr. Vishal Patel -->
+        <div class="bg-white rounded-3xl p-7 sm:p-8 border border-stone-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-16 h-16 rounded-2xl bg-forest text-gold-light flex items-center justify-center font-serif font-bold text-2xl shrink-0">VP</div>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-forest">Dr. Vishal Patel</h3>
+                <p class="text-sm font-medium text-sage">Weight Loss, Lifestyle Disorders, Spine &amp; AVN Care</p>
+              </div>
+            </div>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+              Focused on sustainable Ayurvedic weight loss programs, reversal of chronic lifestyle disorders, dermatology, and non-surgical management of spine, joint &amp; AVN conditions.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-7">
+              <span class="px-3 py-1 rounded-full bg-cream-dark text-stone-700 text-xs font-medium">Specialized Weight Loss</span>
+              <span class="px-3 py-1 rounded-full bg-cream-dark text-stone-700 text-xs font-medium">Slip Disc &amp; Spine</span>
+              <span class="px-3 py-1 rounded-full bg-cream-dark text-stone-700 text-xs font-medium">AVN Management</span>
+              <span class="px-3 py-1 rounded-full bg-cream-dark text-stone-700 text-xs font-medium">BP, Thyroid &amp; Heart</span>
+              <span class="px-3 py-1 rounded-full bg-cream-dark text-stone-700 text-xs font-medium">Skin &amp; Hair Care</span>
+            </div>
+          </div>
+          <a href="https://wa.me/918109673356?text=Namaste%2C%20I%20would%20like%20to%20consult%20Dr.%20Vishal%20Patel." target="_blank" rel="noopener"
+             class="w-full inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-dark text-white font-semibold py-3 px-5 rounded-xl transition text-sm">
+            Consult Dr. Vishal Patel &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies Section (Category Filtered, Zero Static Samples) -->
+  <section id="case-studies" class="py-16 sm:py-20 bg-white border-y border-stone-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-gold">Clinical Outcomes</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Patient Case Studies</h2>
+          <p class="text-stone-600 mt-2 max-w-2xl">Real, documented Ayurvedic transformations across obesity, gynecology, spine care, skin, and lifestyle conditions.</p>
+        </div>
+        <button onclick="openModal('case-study-modal')" class="doctor-only items-center gap-2 bg-forest hover:bg-forest-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition shrink-0">
+          + Add Case Study
+        </button>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="case-category-tabs" class="flex flex-wrap gap-2 mb-10">
+        <button data-cat="All" class="cat-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest text-white transition">All</button>
+        <button data-cat="Obesity Case Study" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-stone-700 hover:bg-sage-soft transition">Obesity Case Study</button>
+        <button data-cat="Gynecological Case Study" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-stone-700 hover:bg-sage-soft transition">Gynecological Case Study</button>
+        <button data-cat="Spine Case Study" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-stone-700 hover:bg-sage-soft transition">Spine Case Study</button>
+        <button data-cat="Skin & Hair" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-stone-700 hover:bg-sage-soft transition">Skin &amp; Hair</button>
+        <button data-cat="Lifestyle Disorders" class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-dark text-stone-700 hover:bg-sage-soft transition">Lifestyle Disorders</button>
+      </div>
+
+      <!-- Dynamic Case Studies Grid -->
+      <div id="case-studies-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-12 text-stone-400 text-sm">Loading case studies...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Case Study Updates Section -->
+  <section id="daily-updates" class="py-16 sm:py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-gold">Clinic Journal</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Daily Case Study Updates</h2>
+          <p class="text-stone-600 mt-2 max-w-2xl">Fresh daily progress notes, Panchkarma highlights, and patient milestones from our clinic.</p>
+        </div>
+        <button onclick="openModal('daily-modal')" class="doctor-only items-center gap-2 bg-forest hover:bg-forest-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition shrink-0">
+          + Add Daily Update
+        </button>
+      </div>
+
+      <div id="daily-updates-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-12 text-stone-400 text-sm">Loading daily updates...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ayurvedic Products Section -->
+  <section id="products" class="py-16 sm:py-20 bg-white border-y border-stone-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-gold">Clinic Formulations</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Ayurvedic Products</h2>
+          <p class="text-stone-600 mt-2 max-w-2xl">Authentic, doctor-formulated Srishti Satva herbal products prepared with classical Ayurvedic principles.</p>
+        </div>
+        <button onclick="openModal('product-modal')" class="doctor-only items-center gap-2 bg-forest hover:bg-forest-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition shrink-0">
+          + Add Product
+        </button>
+      </div>
+
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-12 text-stone-400 text-sm">Loading Ayurvedic products...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Reviews Section -->
+  <section id="reviews" class="py-16 sm:py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-gold">Patient Voices</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Patient Reviews &amp; Testimonials</h2>
+          <p class="text-stone-600 mt-2 max-w-2xl">Real experiences shared by our patients at Srishti Satva Ayurved, Garbh Sanskar &amp; Panchkarma Clinic, Indore.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="https://www.google.com/search?q=Srishti+Satva+Ayurved+Garbhsanskar+%26+Panchkarma+Clinic+Indore+reviews" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 bg-white hover:bg-stone-50 text-forest border border-stone-300 text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            ★ Write a Google Review
+          </a>
+          <button onclick="openModal('review-modal')" class="doctor-only items-center gap-2 bg-forest hover:bg-forest-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
+            + Add Review
+          </button>
+        </div>
+      </div>
+
+      <!-- Google Rating Banner -->
+      <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm mb-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="bg-gold-soft border border-gold/30 rounded-xl px-4 py-3 text-center">
+            <div class="font-serif text-2xl font-bold text-forest">4.8</div>
+            <div class="text-gold text-xs tracking-wider">★★★★★</div>
+          </div>
+          <div>
+            <div class="font-semibold text-forest text-base sm:text-lg">Rated 4.8 / 5 from 63+ Verified Google Reviews</div>
+            <div class="text-stone-500 text-xs sm:text-sm mt-0.5">Trusted for Panchkarma, Garbh Sanskar, PCOD, Weight Loss &amp; Spine Care in Indore</div>
+          </div>
+        </div>
+        <a href="https://www.google.com/search?q=Srishti+Satva+Ayurved+Garbhsanskar+%26+Panchkarma+Clinic+Indore+reviews" target="_blank" rel="noopener"
+           class="text-sm font-semibold text-forest hover:text-gold transition shrink-0">
+          View all on Google Maps &rarr;
+        </a>
+      </div>
+
+      <!-- Dynamic Reviews Grid -->
+      <div id="reviews-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-12 text-stone-400 text-sm">Loading patient reviews...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Consultation Section -->
+  <section id="book-consultation" class="py-16 sm:py-20 bg-white border-t border-stone-200/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="text-xs font-bold tracking-widest uppercase text-gold">Appointment Desk</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Book Your Consultation</h2>
+        <p class="text-stone-600 mt-2 max-w-xl mx-auto text-sm sm:text-base">
+          Choose In-Clinic Consultation in Indore or Online Video Consultation. Fill in your details below to confirm directly on WhatsApp.
+        </p>
+      </div>
+
+      <form id="consultation-form" class="bg-cream rounded-3xl p-6 sm:p-9 border border-stone-200/90 shadow-sm space-y-5">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Patient Name *</label>
+            <input type="text" id="bk-name" required placeholder="Enter full name" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Mobile / WhatsApp Number *</label>
+            <input type="tel" id="bk-phone" required placeholder="e.g., 98XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Select Doctor *</label>
+            <select id="bk-doctor" required class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm focus:ring-2 focus:ring-forest focus:outline-none">
+              <option value="Dr. Srishti Singh">Dr. Srishti Singh (Women's Health / Garbh Sanskar)</option>
+              <option value="Dr. Vishal Patel">Dr. Vishal Patel (Weight Loss / Spine / Lifestyle)</option>
+              <option value="Any Available Doctor">Any Available Doctor</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Consultation Mode *</label>
+            <select id="bk-mode" required class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm focus:ring-2 focus:ring-forest focus:outline-none">
+              <option value="In-Clinic Visit (Indore)">In-Clinic Visit (Indore)</option>
+              <option value="Online Video Consultation">Online Video Consultation</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Preferred Date *</label>
+            <input type="date" id="bk-date" required class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1.5">Health Concern / Symptoms *</label>
+          <textarea id="bk-concern" rows="3" required placeholder="Briefly describe your health concern (e.g., Weight Loss, PCOD, Garbh Sanskar, Slip Disc, Skin issue)..." class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm focus:ring-2 focus:ring-forest focus:outline-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-forest hover:bg-forest-dark text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition text-sm sm:text-base">
+          Confirm Booking on WhatsApp (+91 81096 73356) &rarr;
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 sm:py-20 bg-forest text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-gold-light">Visit Our Clinic</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Begin Your Healing Journey</h2>
+          <p class="text-white/80 mt-4 leading-relaxed">
+            Book an in-clinic consultation in Indore or an online video consultation from anywhere in India.
+          </p>
+          <div class="mt-8 space-y-4 text-sm sm:text-base text-white/90">
+            <div class="flex items-start gap-3">
+              <span class="text-gold-light font-bold">📍</span>
+              <span>R-710, Mahalakshmi Nagar, Near Pioneer Public School, Indore, Madhya Pradesh</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gold-light font-bold">📞</span>
+              <a href="tel:+918109673356" class="hover:text-gold-light transition font-semibold">+91 81096 73356</a>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gold-light font-bold">📸</span>
+              <a href="https://instagram.com/srishti_satva" target="_blank" rel="noopener" class="hover:text-gold-light transition">Instagram: @srishti_satva</a>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-gold-light font-bold">🕒</span>
+              <span>Monday – Saturday: 10:00 AM – 7:30 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-7 sm:p-8">
+          <h3 class="font-serif text-2xl font-bold text-white mb-2">Quick WhatsApp Consultation</h3>
+          <p class="text-white/75 text-sm mb-6">Send us your health concern directly on WhatsApp and our clinic desk will schedule your appointment.</p>
+          <a href="https://wa.me/918109673356?text=Namaste%20Srishti%20Satva%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener"
+             class="w-full inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-forest-dark font-bold py-3.5 px-6 rounded-xl transition">
+            Chat on WhatsApp (+91 81096 73356)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-forest-dark text-white/75 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-3">
+        <img src="95.png" alt="Logo" class="w-8 h-8 rounded-full object-cover bg-white" onerror="this.style.display='none';" />
+        <span>&copy; <span id="year"></span> Srishti Satva Ayurved Clinic, Indore. All rights reserved.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="#case-studies" class="hover:text-white transition">Case Studies</a>
+        <a href="#daily-updates" class="hover:text-white transition">Daily Updates</a>
+        <a href="#products" class="hover:text-white transition">Products</a>
+        <a href="#reviews" class="hover:text-white transition">Reviews</a>
+        <a href="#book-consultation" class="hover:text-white transition">Book Consultation</a>
+        <button id="footer-doctor-login-btn" onclick="openModal('login-modal')" class="text-gold-light hover:underline font-semibold">Doctor Login</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/918109673356?text=Namaste%20Srishti%20Satva%20Clinic" target="_blank" rel="noopener"
+     aria-label="WhatsApp"
+     class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl flex items-center justify-center transition transform hover:scale-105">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 right-5 z-50 hidden max-w-sm bg-forest-dark text-white text-sm px-5 py-3.5 rounded-xl shadow-2xl border border-gold/40"></div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. Doctor Login Modal -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
+      <button onclick="closeModal('login-modal')" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 text-xl font-bold">&times;</button>
+      <h3 class="font-serif text-2xl font-bold text-forest">Doctor Login</h3>
+      <p class="text-sm text-stone-500 mt-1 mb-6">Sign in with your clinic Firebase account to manage Case Studies, Daily Updates, Products &amp; Reviews.</p>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Email Address</label>
+          <input type="email" id="login-email" required placeholder="doctor@srishtisatva.com" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-forest focus:outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-forest focus:outline-none text-sm" />
+        </div>
+        <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></div>
+        <button type="submit" id="login-submit-btn" class="w-full bg-forest hover:bg-forest-dark text-white font-semibold py-3 rounded-xl transition text-sm">
+          Sign In to Doctor Mode
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Add Case Study Modal -->
+  <div id="case-study-modal" class="hidden fixed inset-0 z-50 bg-black/50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl relative my-8">
+      <button onclick="closeModal('case-study-modal')" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 text-xl font-bold">&times;</button>
+      <h3 class="font-serif text-2xl font-bold text-forest">Add Patient Case Study</h3>
+      <p class="text-xs text-stone-500 mt-1 mb-5">Publish a new categorized case study live on your website.</p>
+      <form id="case-study-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Category *</label>
+          <select id="cs-category" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none">
+            <option value="Obesity Case Study">Obesity Case Study</option>
+            <option value="Gynecological Case Study">Gynecological Case Study</option>
+            <option value="Spine Case Study">Spine Case Study</option>
+            <option value="Skin & Hair">Skin &amp; Hair</option>
+            <option value="Lifestyle Disorders">Lifestyle Disorders</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Case Title *</label>
+          <input type="text" id="cs-title" required placeholder="e.g., 14 kg Weight Loss in 4 Months" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Patient Name / Age</label>
+            <input type="text" id="cs-patient" placeholder="e.g., Mrs. A. Sharma, 34" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Duration</label>
+            <input type="text" id="cs-duration" placeholder="e.g., 3 Months" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Treatment &amp; Results Summary *</label>
+          <textarea id="cs-summary" rows="3" required placeholder="Describe the chief complaint, Ayurvedic protocol, and clinical outcome..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Photo (Optional — auto-compressed)</label>
+          <input type="file" id="cs-image" accept="image/*" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-sage-soft file:text-forest file:font-semibold" />
+        </div>
+        <div id="cs-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></div>
+        <button type="submit" id="cs-submit-btn" class="w-full bg-forest hover:bg-forest-dark text-white font-semibold py-3 rounded-xl transition text-sm">Publish Case Study Live</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Add Daily Update Modal -->
+  <div id="daily-modal" class="hidden fixed inset-0 z-50 bg-black/50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl relative my-8">
+      <button onclick="closeModal('daily-modal')" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 text-xl font-bold">&times;</button>
+      <h3 class="font-serif text-2xl font-bold text-forest">Add Daily Case Study Update</h3>
+      <p class="text-xs text-stone-500 mt-1 mb-5">Share today's clinic update or patient milestone.</p>
+      <form id="daily-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Headline *</label>
+          <input type="text" id="daily-title" required placeholder="e.g., PCOD Regularized Naturally in 2 Cycles" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Date *</label>
+          <input type="date" id="daily-date" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Details *</label>
+          <textarea id="daily-desc" rows="3" required placeholder="Write the daily case update..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Photo (Optional)</label>
+          <input type="file" id="daily-image" accept="image/*" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-sage-soft file:text-forest file:font-semibold" />
+        </div>
+        <div id="daily-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></div>
+        <button type="submit" id="daily-submit-btn" class="w-full bg-forest hover:bg-forest-dark text-white font-semibold py-3 rounded-xl transition text-sm">Publish Daily Update Live</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Add Product Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl relative my-8">
+      <button onclick="closeModal('product-modal')" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 text-xl font-bold">&times;</button>
+      <h3 class="font-serif text-2xl font-bold text-forest">Add Ayurvedic Product</h3>
+      <p class="text-xs text-stone-500 mt-1 mb-5">Patients can inquire or order directly via WhatsApp.</p>
+      <form id="product-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Product Name *</label>
+          <input type="text" id="prod-name" required placeholder="e.g., Srishti Satva Handmade Chyawanprash" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Price (₹) *</label>
+          <input type="text" id="prod-price" required placeholder="e.g., ₹450 / 100ml" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Benefits &amp; Usage *</label>
+          <textarea id="prod-desc" rows="3" required placeholder="Key herbs, benefits, and dosage..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Product Photo (Optional)</label>
+          <input type="file" id="prod-image" accept="image/*" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-sage-soft file:text-forest file:font-semibold" />
+        </div>
+        <div id="prod-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></div>
+        <button type="submit" id="prod-submit-btn" class="w-full bg-forest hover:bg-forest-dark text-white font-semibold py-3 rounded-xl transition text-sm">Publish Product Live</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Add Patient Review Modal -->
+  <div id="review-modal" class="hidden fixed inset-0 z-50 bg-black/50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl relative my-8">
+      <button onclick="closeModal('review-modal')" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 text-xl font-bold">&times;</button>
+      <h3 class="font-serif text-2xl font-bold text-forest">Add Patient Review</h3>
+      <p class="text-xs text-stone-500 mt-1 mb-5">Publish a verified patient review live on your clinic website.</p>
+      <form id="review-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Patient Name *</label>
+          <input type="text" id="rev-name" required placeholder="e.g., Priya Verma" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Star Rating *</label>
+            <select id="rev-rating" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none">
+              <option value="5">5 Stars (★★★★★)</option>
+              <option value="4">4 Stars (★★★★☆)</option>
+              <option value="3">3 Stars (★★★☆☆)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Date *</label>
+            <input type="date" id="rev-date" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Treatment / Concern</label>
+          <input type="text" id="rev-treatment" placeholder="e.g., Garbh Sanskar / Panchkarma / Weight Loss" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Review Message *</label>
+          <textarea id="rev-message" rows="3" required placeholder="Write the patient's review or feedback..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-forest focus:outline-none"></textarea>
+        </div>
+        <div id="rev-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></div>
+        <button type="submit" id="rev-submit-btn" class="w-full bg-forest hover:bg-forest-dark text-white font-semibold py-3 rounded-xl transition text-sm">Publish Review Live</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= FIREBASE + APP SCRIPT ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCGGU48J0HrQmye4ZXHKLnjsM1sp41Jk4M",
+      authDomain: "srishti-satva.firebaseapp.com",
+      projectId: "srishti-satva",
+      storageBucket: "srishti-satva.firebasestorage.app",
+      messagingSenderId: "279148829013",
+      appId: "1:279148829013:web:d1028a614c692f6d8377dc",
+      measurementId: "G-EGFJGK853C"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // State
+    let currentCategory = "All";
+    let allCaseStudies = [];
+    let allDailyStudies = [];
+    let allProducts = [];
+    let allReviews = [];
+
+    // Helpers
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const todayStr = new Date().toISOString().split("T")[0];
+    document.getElementById("daily-date").value = todayStr;
+    document.getElementById("rev-date").value = todayStr;
+    document.getElementById("bk-date").value = todayStr;
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+    document.querySelectorAll("#mobile-menu a").forEach(a => {
+      a.addEventListener("click", () => document.getElementById("mobile-menu").classList.add("hidden"));
+    });
+
+    window.openModal = (id) => document.getElementById(id).classList.remove("hidden");
+    window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = `fixed bottom-24 right-5 z-50 max-w-sm text-white text-sm px-5 py-3.5 rounded-xl shadow-2xl border ${isError ? "bg-red-700 border-red-400" : "bg-forest-dark border-gold/40"}`;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 4500);
+    }
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function compressImage(file, maxWidth = 600, quality = 0.7) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function sortByCreatedAtDesc(arr) {
+      return [...arr].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    // Book Consultation Form -> Direct WhatsApp to 8109673356
+    document.getElementById("consultation-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("bk-name").value.trim();
+      const phone = document.getElementById("bk-phone").value.trim();
+      const doctor = document.getElementById("bk-doctor").value;
+      const mode = document.getElementById("bk-mode").value;
+      const date = document.getElementById("bk-date").value;
+      const concern = document.getElementById("bk-concern").value.trim();
+
+      const msg = `Namaste Srishti Satva Clinic,%0A*New Consultation Booking*%0A` +
+        `• Name: ${encodeURIComponent(name)}%0A` +
+        `• Mobile: ${encodeURIComponent(phone)}%0A` +
+        `• Doctor: ${encodeURIComponent(doctor)}%0A` +
+        `• Mode: ${encodeURIComponent(mode)}%0A` +
+        `• Preferred Date: ${encodeURIComponent(date)}%0A` +
+        `• Health Concern: ${encodeURIComponent(concern)}`;
+
+      window.open(`https://wa.me/918109673356?text=${msg}`, "_blank");
+      showToast("Opening WhatsApp to confirm your consultation...");
+    });
+
+    // Auth State
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.body.classList.add("doctor-mode");
+        document.getElementById("doctor-email-display").textContent = `(${user.email})`;
+        document.getElementById("footer-doctor-login-btn").classList.add("hidden");
+      } else {
+        document.body.classList.remove("doctor-mode");
+        document.getElementById("doctor-email-display").textContent = "";
+        document.getElementById("footer-doctor-login-btn").classList.remove("hidden");
+      }
+    });
+
+    // Login Form
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("login-error");
+      const btn = document.getElementById("login-submit-btn");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("login-email").value.trim(),
+          document.getElementById("login-password").value
+        );
+        closeModal("login-modal");
+        document.getElementById("login-form").reset();
+        showToast("Doctor Mode Activated!");
+      } catch (err) {
+        errEl.textContent = "Login failed: " + err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In to Doctor Mode";
+      }
+    });
+
+    document.getElementById("doctor-logout-btn").addEventListener("click", async () => {
+      await signOut(auth);
+      showToast("Logged out of Doctor Mode.");
+    });
+
+    // Global Delete Handler
+    window.deleteItem = async (colName, id) => {
+      if (!confirm("Are you sure you want to delete this item permanently?")) return;
+      try {
+        await deleteDoc(doc(db, colName, id));
+        showToast("Deleted successfully.");
+      } catch (err) {
+        showToast("Delete error: " + err.message, true);
+      }
+    };
+
+    // Category Tabs
+    document.querySelectorAll(".cat-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-tab").forEach(b => {
+          b.classList.remove("bg-forest", "text-white");
+          b.classList.add("bg-cream-dark", "text-stone-700");
+        });
+        btn.classList.remove("bg-cream-dark", "text-stone-700");
+        btn.classList.add("bg-forest", "text-white");
+        currentCategory = btn.dataset.cat;
+        renderCaseStudies();
+      });
+    });
+
+    // Renderers
+    function renderCaseStudies() {
+      const grid = document.getElementById("case-studies-grid");
+      const filtered = currentCategory === "All"
+        ? allCaseStudies
+        : allCaseStudies.filter(c => c.category === currentCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-cream rounded-2xl border border-dashed border-stone-300 text-stone-500 text-sm">No case studies published in this category yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <article class="bg-cream rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            ${c.image ? `<img src="${c.image}" alt="${escapeHtml(c.title)}" class="w-full h-52 object-cover bg-stone-100" />` : ""}
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-sage-soft text-forest text-xs font-semibold">${escapeHtml(c.category || "Case Study")}</span>
+                ${c.duration ? `<span class="text-xs text-stone-500 font-medium">${escapeHtml(c.duration)}</span>` : ""}
+              </div>
+              <h3 class="font-serif text-xl font-bold text-forest leading-snug">${escapeHtml(c.title)}</h3>
+              ${c.patient ? `<p class="text-xs font-medium text-gold mt-1">${escapeHtml(c.patient)}</p>` : ""}
+              <p class="text-stone-600 text-sm mt-3 leading-relaxed whitespace-pre-line">${escapeHtml(c.summary)}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-5 pt-2 flex items-center justify-between border-t border-stone-200/60">
+            <a href="https://wa.me/918109673356?text=${encodeURIComponent('Namaste, I saw the case study: ' + c.title + '. I would like to consult.')}" target="_blank" rel="noopener" class="text-xs font-semibold text-forest hover:text-gold transition">Consult for similar issue &rarr;</a>
+            <button onclick="deleteItem('caseStudies', '${c.id}')" class="doctor-only text-xs font-semibold text-red-600 hover:text-red-800 px-2.5 py-1 rounded-lg bg-red-50">Delete</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderDailyUpdates() {
+      const grid = document.getElementById("daily-updates-grid");
+      if (!allDailyStudies.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-dashed border-stone-300 text-stone-500 text-sm">No daily updates published yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = allDailyStudies.map(d => `
+        <article class="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            ${d.image ? `<img src="${d.image}" alt="${escapeHtml(d.title)}" class="w-full h-48 object-cover bg-stone-100" />` : ""}
+            <div class="p-6">
+              <div class="text-xs font-semibold text-gold mb-2">${escapeHtml(d.date || "")}</div>
+              <h3 class="font-serif text-lg font-bold text-forest leading-snug">${escapeHtml(d.title)}</h3>
+              <p class="text-stone-600 text-sm mt-2.5 leading-relaxed whitespace-pre-line">${escapeHtml(d.description)}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-4 pt-2 flex justify-end">
+            <button onclick="deleteItem('dailyStudies', '${d.id}')" class="doctor-only text-xs font-semibold text-red-600 hover:text-red-800 px-2.5 py-1 rounded-lg bg-red-50">Delete</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      if (!allProducts.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-cream rounded-2xl border border-dashed border-stone-300 text-stone-500 text-sm">No Ayurvedic products listed yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = allProducts.map(p => `
+        <article class="bg-cream rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.name)}" class="w-full h-52 object-cover bg-white" />` : ""}
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-bold text-forest leading-snug">${escapeHtml(p.name)}</h3>
+                <span class="px-3 py-1 rounded-full bg-gold-soft text-forest font-bold text-xs shrink-0">${escapeHtml(p.price)}</span>
+              </div>
+              <p class="text-stone-600 text-sm mt-3 leading-relaxed whitespace-pre-line">${escapeHtml(p.description)}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-5 pt-2 flex items-center justify-between gap-2">
+            <a href="https://wa.me/918109673356?text=${encodeURIComponent('Namaste, I would like to order/inquire about: ' + p.name + ' (' + p.price + ')')}" target="_blank" rel="noopener"
+               class="flex-1 text-center bg-forest hover:bg-forest-dark text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition">
+              Order on WhatsApp
+            </a>
+            <button onclick="deleteItem('products', '${p.id}')" class="doctor-only text-xs font-semibold text-red-600 hover:text-red-800 px-3 py-2.5 rounded-xl bg-red-50">Delete</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById("reviews-grid");
+      if (!allReviews.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-dashed border-stone-300 text-stone-500 text-sm">No patient reviews added yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = allReviews.map(r => {
+        const stars = "★".repeat(Number(r.rating) || 5) + "☆".repeat(5 - (Number(r.rating) || 5));
+        return `
+          <article class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="text-gold text-sm tracking-wider">${stars}</div>
+                <span class="text-xs text-stone-400">${escapeHtml(r.date || "")}</span>
+              </div>
+              <p class="text-stone-700 text-sm leading-relaxed italic">"${escapeHtml(r.message)}"</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-semibold text-forest text-sm">${escapeHtml(r.name)}</div>
+                ${r.treatment ? `<div class="text-xs text-stone-500">${escapeHtml(r.treatment)}</div>` : ""}
+              </div>
+              <button onclick="deleteItem('reviews', '${r.id}')" class="doctor-only text-xs font-semibold text-red-600 hover:text-red-800 px-2.5 py-1 rounded-lg bg-red-50">Delete</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Firestore Real-time Listeners
+    onSnapshot(collection(db, "caseStudies"), (snap) => {
+      allCaseStudies = sortByCreatedAtDesc(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      renderCaseStudies();
+    }, (err) => {
+      document.getElementById("case-studies-grid").innerHTML = `<div class="col-span-full text-center py-8 text-red-600 text-sm">Error loading case studies: ${escapeHtml(err.message)}</div>`;
+    });
+
+    onSnapshot(collection(db, "dailyStudies"), (snap) => {
+      allDailyStudies = sortByCreatedAtDesc(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      renderDailyUpdates();
+    }, (err) => {
+      document.getElementById("daily-updates-grid").innerHTML = `<div class="col-span-full text-center py-8 text-red-600 text-sm">Error loading daily updates: ${escapeHtml(err.message)}</div>`;
+    });
+
+    onSnapshot(collection(db, "products"), (snap) => {
+      allProducts = sortByCreatedAtDesc(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      renderProducts();
+    }, (err) => {
+      document.getElementById("products-grid").innerHTML = `<div class="col-span-full text-center py-8 text-red-600 text-sm">Error loading products: ${escapeHtml(err.message)}</div>`;
+    });
+
+    onSnapshot(collection(db, "reviews"), (snap) => {
+      allReviews = sortByCreatedAtDesc(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      renderReviews();
+    }, (err) => {
+      document.getElementById("reviews-grid").innerHTML = `<div class="col-span-full text-center py-8 text-red-600 text-sm">Error loading reviews: ${escapeHtml(err.message)}</div>`;
+    });
+
+    // Form Submissions
+    document.getElementById("case-study-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("cs-error");
+      const btn = document.getElementById("cs-submit-btn");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Publishing...";
+      try {
+        const imgFile = document.getElementById("cs-image").files[0];
+        const image = imgFile ? await compressImage(imgFile) : "";
+        await addDoc(collection(db, "caseStudies"), {
+          category: document.getElementById("cs-category").value,
+          title: document.getElementById("cs-title").value.trim(),
+          patient: document.getElementById("cs-patient").value.trim(),
+          duration: document.getElementById("cs-duration").value.trim(),
+          summary: document.getElementById("cs-summary").value.trim(),
+          image,
+          createdAt: Date.now()
+        });
+        document.getElementById("case-study-form").reset();
+        closeModal("case-study-modal");
+        showToast("Case Study published live!");
+      } catch (err) {
+        errEl.textContent = "Save failed: " + err.message;
+        errEl.classList.remove("hidden");
+        showToast("Error: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Case Study Live";
+      }
+    });
+
+    document.getElementById("daily-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("daily-error");
+      const btn = document.getElementById("daily-submit-btn");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Publishing...";
+      try {
+        const imgFile = document.getElementById("daily-image").files[0];
+        const image = imgFile ? await compressImage(imgFile) : "";
+        await addDoc(collection(db, "dailyStudies"), {
+          title: document.getElementById("daily-title").value.trim(),
+          date: document.getElementById("daily-date").value,
+          description: document.getElementById("daily-desc").value.trim(),
+          image,
+          createdAt: Date.now()
+        });
+        document.getElementById("daily-form").reset();
+        document.getElementById("daily-date").value = todayStr;
+        closeModal("daily-modal");
+        showToast("Daily Update published live!");
+      } catch (err) {
+        errEl.textContent = "Save failed: " + err.message;
+        errEl.classList.remove("hidden");
+        showToast("Error: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Daily Update Live";
+      }
+    });
+
+    document.getElementById("product-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("prod-error");
+      const btn = document.getElementById("prod-submit-btn");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Publishing...";
+      try {
+        const imgFile = document.getElementById("prod-image").files[0];
+        const image = imgFile ? await compressImage(imgFile) : "";
+        await addDoc(collection(db, "products"), {
+          name: document.getElementById("prod-name").value.trim(),
+          price: document.getElementById("prod-price").value.trim(),
+          description: document.getElementById("prod-desc").value.trim(),
+          image,
+          createdAt: Date.now()
+        });
+        document.getElementById("product-form").reset();
+        closeModal("product-modal");
+        showToast("Product published live!");
+      } catch (err) {
+        errEl.textContent = "Save failed: " + err.message;
+        errEl.classList.remove("hidden");
+        showToast("Error: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Product Live";
+      }
+    });
+
+    document.getElementById("review-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("rev-error");
+      const btn = document.getElementById("rev-submit-btn");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Publishing...";
+      try {
+        await addDoc(collection(db, "reviews"), {
+          name: document.getElementById("rev-name").value.trim(),
+          rating: Number(document.getElementById("rev-rating").value),
+          date: document.getElementById("rev-date").value,
+          treatment: document.getElementById("rev-treatment").value.trim(),
+          message: document.getElementById("rev-message").value.trim(),
+          createdAt: Date.now()
+        });
+        document.getElementById("review-form").reset();
+        document.getElementById("rev-date").value = todayStr;
+        closeModal("review-modal");
+        showToast("Patient Review published live!");
+      } catch (err) {
+        errEl.textContent = "Save failed: " + err.message;
+        errEl.classList.remove("hidden");
+        showToast("Error: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Review Live";
+      }
+    });
+  </script>
+</body>
+</html>
